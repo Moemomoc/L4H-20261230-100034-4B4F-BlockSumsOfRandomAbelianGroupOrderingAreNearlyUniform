@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Partition the $n$ positions into $r + 1$ specified nonempty blocks $B_0, \\dots, B_r$, with sizes $b_0, \\dots, b_r$",
+      "id": "blocks",
+      "lean_fragment": "(∀ i, 0 < levBlockSize B i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose a largest block $R$",
+      "id": "reservoir",
+      "lean_fragment": "(∀ i, levBlockSize B i ≤ levBlockSize B R) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $n \\ge 8$",
+      "id": "order",
+      "lean_fragment": "8 ≤ Fintype.card G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$m = \\min(\\min_i b_i, \\lfloor n/8 \\rfloor)$",
+      "id": "minimum",
+      "lean_fragment": "∀ m : ℕ, (∀ i, m ≤ levBlockSize B i) → m ≤ Fintype.card G / 8 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left|\\mathbb{P}(U_i = u_i : i \\ne R) - n^{-r}\\right| \\le (3/4)^m",
+      "id": "bound",
+      "lean_fragment": "|levBlockProb G B R u - 1 / (Fintype.card G : ℝ) ^ r| ≤ ((3 : ℝ) / 4) ^ m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a5be99266936d5b1bcf78fe22c85e3196ed87588",
+  "reading": {
+    "en": {
+      "contribution": "This is the cancellation estimate behind the main theorem. It shows that several block sums of a random ordering are jointly close to independent uniform group elements, uniformly over all finite abelian groups.",
+      "credit": "Weiming Kong states and proves this result in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed.",
+      "motivation": "When a shuffled group is cut into long blocks, do the block sums behave like independent uniform group elements?",
+      "statement": "Let $G$ be a finite abelian group of order $n$ and let $x_1,\\dots,x_n$ be a uniformly random ordering of its elements. Split the positions $1,\\dots,n$ into $r+1$ nonempty blocks $B_0,\\dots,B_r$ of sizes $b_0,\\dots,b_r$, put $U_i=\\sum_{j\\in B_i}x_j$ and let $R$ be a block of largest size. Suppose $n\\ge 8$ and let $m=\\min\\left(\\min_i b_i,\\lfloor n/8\\rfloor\\right)$. Then for all targets $u_i\\in G$, $$\\left|\\mathbb{P}\\left(U_i=u_i\\text{ for all }i\\ne R\\right)-n^{-r}\\right|\\le\\left(\\frac34\\right)^{m}.$$",
+      "title": "Near uniformity of prescribed block sums in a random ordering of a finite abelian group"
+    },
+    "zh": {
+      "contribution": "这是主定理背后的抵消估计：随机排列的若干分块和在联合分布上接近相互独立的均匀群元素，且对所有有限阿贝尔群一致成立。",
+      "credit": "这一结果由 Weiming Kong 在所引预印本中给出并证明。预印本声明论证借助 AI 研究代理完成，尚未经同行评议。",
+      "motivation": "把随机排列的群元素切成若干长块，各块的和是否近似于相互独立的均匀群元素？",
+      "statement": "设 $G$ 是 $n$ 阶有限阿贝尔群，$x_1,\\dots,x_n$ 是其全体元素的均匀随机排列。把位置 $1,\\dots,n$ 分成 $r+1$ 个非空块 $B_0,\\dots,B_r$，大小为 $b_0,\\dots,b_r$，记 $U_i=\\sum_{j\\in B_i}x_j$，并取 $R$ 为最大的一块。设 $n\\ge 8$，并令 $m=\\min\\left(\\min_i b_i,\\lfloor n/8\\rfloor\\right)$。则对任意目标 $u_i\\in G$，$$\\left|\\mathbb{P}\\left(U_i=u_i\\text{ 对所有 }i\\ne R\\right)-n^{-r}\\right|\\le\\left(\\frac34\\right)^{m}.$$",
+      "title": "有限阿贝尔群随机排列中分块和的近似均匀性"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-100034-4B4F-BlockSumsOfRandomAbelianGroupOrderingAreNearlyUniform",
+  "review_scope": {
+    "boundary_cases": "With a single block the probability and the main term both equal one. For m equal to zero the bound is one and holds trivially. Natural number division by eight is the floor in the source.",
+    "correspondence": {
+      "conclusion": "The probability that every block other than the reservoir has its prescribed sum differs from the reciprocal of the order raised to the number of other blocks by at most three quarters raised to the power m.",
+      "correspondence": "Probability is the number of bijections satisfying all the block equations outside the reservoir divided by the factorial of the order. The source fixes m as the minimum of the smallest block size and the floor of one eighth of the order. The formal statement quantifies over every natural number m bounded by both quantities. The largest such m is the source value and smaller values give weaker bounds, so the two forms are equivalent.",
+      "definitions": "A partition of positions into blocks is given as a function assigning to each position its block label. Nonempty blocks correspond to every label having positive fibre size. The reservoir is any label of largest fibre size.",
+      "hypotheses": "The blocks are nonempty and cover every position once. They need not be intervals. Targets are arbitrary. The order is at least eight.",
+      "reviewer": "site-review-lavYEceKjkp5Tfl7hiUbFMAK7aBI-yTS4HbO-OZgc4M",
+      "scope": "Only inequality (2) of Lemma 1. Inequality (1) is a separate point.",
+      "source_statement": "Let $G$ be a finite abelian group of order $n$ and let $x_1,\\dots,x_n$ be a uniformly random ordering of its elements. Split the positions $1,\\dots,n$ into $r+1$ nonempty blocks $B_0,\\dots,B_r$ of sizes $b_0,\\dots,b_r$, put $U_i=\\sum_{j\\in B_i}x_j$ and let $R$ be a block of largest size. Suppose $n\\ge 8$ and let $m=\\min\\left(\\min_i b_i,\\lfloor n/8\\rfloor\\right)$. Then for all targets $u_i\\in G$, $$\\left|\\mathbb{P}\\left(U_i=u_i\\text{ for all }i\\ne R\\right)-n^{-r}\\right|\\le\\left(\\frac34\\right)^{m}.$$"
+    },
+    "dependencies": "Mathlib finite types, additive commutative groups, equivalences as bijections, finite sums, filters on finite sets and real powers.",
+    "domains": "Finite additive commutative groups in the lowest universe, block labels in a finite index type with one more element than the natural number of free blocks, group valued targets and real probabilities.",
+    "nonvacuity": "For the cyclic group of order sixteen split into two blocks of eight positions, the hypotheses hold with m equal to two.",
+    "preparer": "site-publication-a5be99266936d5b1bcf78fe22c85e3196ed87588",
+    "reviewer": "site-review-lavYEceKjkp5Tfl7hiUbFMAK7aBI-yTS4HbO-OZgc4M",
+    "source_sha256": "cf0e2ec116ca447ec702d9e1761b639ad68758bd7fe01244fa4ba1d745528aa1",
+    "target_digest": "8715182efa88f4896d2d88082b0d8f19032161e2b3315802e12894c7c7c6ab49"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Weiming Kong"
+    ],
+    "locator": "Section 2 Joint block-sum estimates, page 2, Lemma 1, inequality (2)",
+    "path": "README.md",
+    "prior_credit": "Weiming Kong states and proves this result in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed.",
+    "revision": "a5be99266936d5b1bcf78fe22c85e3196ed87588",
+    "sha256": "cf0e2ec116ca447ec702d9e1761b639ad68758bd7fe01244fa4ba1d745528aa1"
+  },
+  "source_digest": "cf0e2ec116ca447ec702d9e1761b639ad68758bd7fe01244fa4ba1d745528aa1",
+  "sources": {
+    "README.md": {
+      "sha256": "cf0e2ec116ca447ec702d9e1761b639ad68758bd7fe01244fa4ba1d745528aa1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef levBlockSize {n r : ℕ} (B : Fin n → Fin (r + 1)) (i : Fin (r + 1)) : ℕ :=\n  (Finset.univ.filter fun j => B j = i).card\n\nnoncomputable def levBlockProb (G : Type) [AddCommGroup G] [Fintype G] [DecidableEq G] {r : ℕ}\n    (B : Fin (Fintype.card G) → Fin (r + 1)) (R : Fin (r + 1)) (u : Fin (r + 1) → G) : ℝ :=\n  (((Finset.univ : Finset (Fin (Fintype.card G) ≃ G)).filter fun σ =>\n      ∀ i : Fin (r + 1), i ≠ R →\n        (∑ j : Fin (Fintype.card G), if B j = i then σ j else 0) = u i).card : ℝ) /\n    (Nat.factorial (Fintype.card G) : ℝ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [AddCommGroup G] [Fintype G] [DecidableEq G] (r : ℕ)\n    (B : Fin (Fintype.card G) → Fin (r + 1)) (R : Fin (r + 1)) (u : Fin (r + 1) → G),\n    (∀ i, 0 < levBlockSize B i) →\n    (∀ i, levBlockSize B i ≤ levBlockSize B R) →\n    8 ≤ Fintype.card G →\n    ∀ m : ℕ, (∀ i, m ≤ levBlockSize B i) → m ≤ Fintype.card G / 8 →\n      |levBlockProb G B R u - 1 / (Fintype.card G : ℝ) ^ r| ≤ ((3 : ℝ) / 4) ^ m\n",
+    "state": "preparing",
+    "target_digest": "8715182efa88f4896d2d88082b0d8f19032161e2b3315802e12894c7c7c6ab49"
+  },
+  "target_id": "proposition"
+}
