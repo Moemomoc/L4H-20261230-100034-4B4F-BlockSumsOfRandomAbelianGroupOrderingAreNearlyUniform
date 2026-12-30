@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order eight the depth can be one. Depth zero gives the unit bound, and the only possible rank-zero event has probability one and zero error.",
+      "clause": "blocks",
+      "conclusion": "The target ranges over consecutive and nonconsecutive partitions alike.",
+      "definitions": "An arbitrary map of finite positions to block labels gives block partitions with the same meaning as in the source.",
+      "dependencies": "Fourier inversion on the product group uses the trivial coefficient for the baseline and averages the bounded nontrivial coefficients. The source pairing argument yields the geometric bound.",
+      "hypotheses": "The group order is at least eight, all blocks are nonempty, and the chosen reservoir is among the largest. The pairing count fits every block and the integer bound from the order.",
+      "nonvacuity": "An order-eight cyclic group with two blocks of four gives legal targets and depth one. The admissible family always contains the actual minimum depth used by the source.",
+      "quantifiers": "Every position belongs to one indexed block and every fiber is positive.",
+      "scope_and_credit": "Kong's Lemma 1 equation two and its proof supply the full result. No independence of block sums is assumed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order eight the depth can be one. Depth zero gives the unit bound, and the only possible rank-zero event has probability one and zero error.",
+      "clause": "reservoir",
+      "conclusion": "The character on the omitted coordinate is trivial, so one nontrivial coordinate can be paired with it.",
+      "definitions": "Only the nonreservoir labels are included in the event filter. The reservoir retains available positions for pairing.",
+      "dependencies": "Fourier inversion on the product group uses the trivial coefficient for the baseline and averages the bounded nontrivial coefficients. The source pairing argument yields the geometric bound.",
+      "hypotheses": "The group order is at least eight, all blocks are nonempty, and the chosen reservoir is among the largest. The pairing count fits every block and the integer bound from the order.",
+      "nonvacuity": "An order-eight cyclic group with two blocks of four gives legal targets and depth one. The admissible family always contains the actual minimum depth used by the source.",
+      "quantifiers": "The block R is a selected maximal block and can vary with the partition, with arbitrary ties.",
+      "scope_and_credit": "Kong's Lemma 1 equation two and its proof supply the full result. No independence of block sums is assumed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order eight the depth can be one. Depth zero gives the unit bound, and the only possible rank-zero event has probability one and zero error.",
+      "clause": "order",
+      "conclusion": "This makes the maximal legal depth at least one when all blocks are nonempty.",
+      "definitions": "The order-eight threshold and the division by eight use natural numbers, which gives the required floor.",
+      "dependencies": "Fourier inversion on the product group uses the trivial coefficient for the baseline and averages the bounded nontrivial coefficients. The source pairing argument yields the geometric bound.",
+      "hypotheses": "The group order is at least eight, all blocks are nonempty, and the chosen reservoir is among the largest. The pairing count fits every block and the integer bound from the order.",
+      "nonvacuity": "An order-eight cyclic group with two blocks of four gives legal targets and depth one. The admissible family always contains the actual minimum depth used by the source.",
+      "quantifiers": "Every finite abelian group meeting the lower order bound is allowed.",
+      "scope_and_credit": "Kong's Lemma 1 equation two and its proof supply the full result. No independence of block sums is assumed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order eight the depth can be one. Depth zero gives the unit bound, and the only possible rank-zero event has probability one and zero error.",
+      "clause": "minimum",
+      "conclusion": "Since three quarters is between zero and one, a bound at the largest legal depth implies every bound at a smaller depth.",
+      "definitions": "The minimum among block sizes and the floor of the order divided by eight is the largest legal depth.",
+      "dependencies": "Fourier inversion on the product group uses the trivial coefficient for the baseline and averages the bounded nontrivial coefficients. The source pairing argument yields the geometric bound.",
+      "hypotheses": "The group order is at least eight, all blocks are nonempty, and the chosen reservoir is among the largest. The pairing count fits every block and the integer bound from the order.",
+      "nonvacuity": "An order-eight cyclic group with two blocks of four gives legal targets and depth one. The admissible family always contains the actual minimum depth used by the source.",
+      "quantifiers": "The target ranges over every depth that meets all the upper bounds. The minimum of those upper bounds is itself admissible.",
+      "scope_and_credit": "Kong's Lemma 1 equation two and its proof supply the full result. No independence of block sums is assumed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order eight the depth can be one. Depth zero gives the unit bound, and the only possible rank-zero event has probability one and zero error.",
+      "clause": "bound",
+      "conclusion": "The absolute probability difference has precisely that baseline and the estimated geometric error.",
+      "definitions": "The denominator is the order to the rank, which gives the uniform baseline for the vector of rank many coordinates.",
+      "dependencies": "Fourier inversion on the product group uses the trivial coefficient for the baseline and averages the bounded nontrivial coefficients. The source pairing argument yields the geometric bound.",
+      "hypotheses": "The group order is at least eight, all blocks are nonempty, and the chosen reservoir is among the largest. The pairing count fits every block and the integer bound from the order.",
+      "nonvacuity": "An order-eight cyclic group with two blocks of four gives legal targets and depth one. The admissible family always contains the actual minimum depth used by the source.",
+      "quantifiers": "For each label tuple and legal depth the bound covers all choices of the nonreservoir target sums.",
+      "scope_and_credit": "Kong's Lemma 1 equation two and its proof supply the full result. No independence of block sums is assumed.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b1ae7b9dbe3c95ccbd01cc738f97313fffbdc57c2a5f15f17ccaaa8d4cad4a8b",
+  "repository": "lean4human/L4H-20261230-100034-4B4F-BlockSumsOfRandomAbelianGroupOrderingAreNearlyUniform",
+  "reviewer_operation": "site-review-lavYEceKjkp5Tfl7hiUbFMAK7aBI-yTS4HbO-OZgc4M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second equation of Lemma 1 bounds the difference from uniform joint probability with its size and reservoir assumptions. The frozen target keeps the precise probability and translates the defined maximal depth into an equivalent family of bounds at smaller depths.",
+  "source_digest": "cf0e2ec116ca447ec702d9e1761b639ad68758bd7fe01244fa4ba1d745528aa1",
+  "target_id": "proposition"
+}

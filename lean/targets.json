@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "8715182efa88f4896d2d88082b0d8f19032161e2b3315802e12894c7c7c6ab49",
-      "source": {
-        "revision": "a5be99266936d5b1bcf78fe22c85e3196ed87588",
-        "path": "README.md",
-        "sha256": "cf0e2ec116ca447ec702d9e1761b639ad68758bd7fe01244fa4ba1d745528aa1",
-        "authors": [
-          "Weiming Kong"
-        ],
-        "locator": "Section 2 Joint block-sum estimates, page 2, Lemma 1, inequality (2)",
-        "prior_credit": "Weiming Kong states and proves this result in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a finite abelian group of order $n$ and let $x_1,\\dots,x_n$ be a uniformly random ordering of its elements. Split the positions $1,\\dots,n$ into $r+1$ nonempty blocks $B_0,\\dots,B_r$ of sizes $b_0,\\dots,b_r$, put $U_i=\\sum_{j\\in B_i}x_j$ and let $R$ be a block of largest size. Suppose $n\\ge 8$ and let $m=\\min\\left(\\min_i b_i,\\lfloor n/8\\rfloor\\right)$. Then for all targets $u_i\\in G$, $$\\left|\\mathbb{P}\\left(U_i=u_i\\text{ for all }i\\ne R\\right)-n^{-r}\\right|\\le\\left(\\frac34\\right)^{m}.$$",
@@ -35,7 +23,43 @@
           "title": "有限阿贝尔群随机排列中分块和的近似均匀性",
           "value": "这是主定理背后的抵消估计：随机排列的若干分块和在联合分布上接近相互独立的均匀群元素，且对所有有限阿贝尔群一致成立。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "With a single block the probability and the main term both equal one. For m equal to zero the bound is one and holds trivially. Natural number division by eight is the floor in the source.",
+        "correspondence": {
+          "conclusion": "The probability that every block other than the reservoir has its prescribed sum differs from the reciprocal of the order raised to the number of other blocks by at most three quarters raised to the power m.",
+          "correspondence": "Probability is the number of bijections satisfying all the block equations outside the reservoir divided by the factorial of the order. The source fixes m as the minimum of the smallest block size and the floor of one eighth of the order. The formal statement quantifies over every natural number m bounded by both quantities. The largest such m is the source value and smaller values give weaker bounds, so the two forms are equivalent.",
+          "definitions": "A partition of positions into blocks is given as a function assigning to each position its block label. Nonempty blocks correspond to every label having positive fibre size. The reservoir is any label of largest fibre size.",
+          "hypotheses": "The blocks are nonempty and cover every position once. They need not be intervals. Targets are arbitrary. The order is at least eight.",
+          "reviewer": "site-review-lavYEceKjkp5Tfl7hiUbFMAK7aBI-yTS4HbO-OZgc4M",
+          "scope": "Only inequality (2) of Lemma 1. Inequality (1) is a separate point.",
+          "source_statement": "Let $G$ be a finite abelian group of order $n$ and let $x_1,\\dots,x_n$ be a uniformly random ordering of its elements. Split the positions $1,\\dots,n$ into $r+1$ nonempty blocks $B_0,\\dots,B_r$ of sizes $b_0,\\dots,b_r$, put $U_i=\\sum_{j\\in B_i}x_j$ and let $R$ be a block of largest size. Suppose $n\\ge 8$ and let $m=\\min\\left(\\min_i b_i,\\lfloor n/8\\rfloor\\right)$. Then for all targets $u_i\\in G$, $$\\left|\\mathbb{P}\\left(U_i=u_i\\text{ for all }i\\ne R\\right)-n^{-r}\\right|\\le\\left(\\frac34\\right)^{m}.$$"
+        },
+        "dependencies": "Mathlib finite types, additive commutative groups, equivalences as bijections, finite sums, filters on finite sets and real powers.",
+        "domains": "Finite additive commutative groups in the lowest universe, block labels in a finite index type with one more element than the natural number of free blocks, group valued targets and real probabilities.",
+        "evidence": {
+          "audit_sha256": "1130717627c6210aa8043fba388b549c93f0b9ef5547a641754171aba6ddd119",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b1ae7b9dbe3c95ccbd01cc738f97313fffbdc57c2a5f15f17ccaaa8d4cad4a8b"
+        },
+        "nonvacuity": "For the cyclic group of order sixteen split into two blocks of eight positions, the hypotheses hold with m equal to two.",
+        "preparer": "site-publication-a5be99266936d5b1bcf78fe22c85e3196ed87588",
+        "reviewer": "site-review-lavYEceKjkp5Tfl7hiUbFMAK7aBI-yTS4HbO-OZgc4M",
+        "source_sha256": "cf0e2ec116ca447ec702d9e1761b639ad68758bd7fe01244fa4ba1d745528aa1",
+        "target_digest": "8715182efa88f4896d2d88082b0d8f19032161e2b3315802e12894c7c7c6ab49"
+      },
+      "source": {
+        "authors": [
+          "Weiming Kong"
+        ],
+        "locator": "Section 2 Joint block-sum estimates, page 2, Lemma 1, inequality (2)",
+        "path": "README.md",
+        "prior_credit": "Weiming Kong states and proves this result in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed.",
+        "revision": "a5be99266936d5b1bcf78fe22c85e3196ed87588",
+        "sha256": "cf0e2ec116ca447ec702d9e1761b639ad68758bd7fe01244fa4ba1d745528aa1"
+      },
+      "state": "ready",
+      "target_digest": "8715182efa88f4896d2d88082b0d8f19032161e2b3315802e12894c7c7c6ab49"
     }
   }
 }
